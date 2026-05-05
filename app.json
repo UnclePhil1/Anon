@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Veil",
+    "slug": "veil",
+    "version": "1.0.0",
+    "scheme": "veil",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0a"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.veil.app",
+      "infoPlist": {
+        "NFCReaderUsageDescription": "Veil uses NFC for contactless payments (coming soon)."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0a0a"
+      },
+      "package": "com.veil.app",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": false,
+          "data": [
+            {
+              "scheme": "solana"
+            },
+            {
+              "scheme": "veil"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "permissions": [
+        "android.permission.NFC",
+        "android.permission.CAMERA"
+      ]
+    },
+    "plugins": [
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "Allow Veil to use NFC for contactless payments."
+        }
+      ],
+      "./plugins/withReactNativeHce",
+      "expo-router",
+      "expo-barcode-scanner"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "99dd561c-2d5e-438f-b85b-376bb48f9ee4"
+      }
+    }
+  }
+}
